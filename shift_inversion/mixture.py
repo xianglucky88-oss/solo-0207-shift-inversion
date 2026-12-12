@@ -8,3 +8,10 @@ def conditional_matrix(counts):
 
 def source_prior(counts):
     return normalize(tuple(sum(col) for col in zip(*counts, strict=True)))
+
+
+def prepare_mixture(evidence):
+    operator = conditional_matrix(evidence.confusion)
+    if operator is None or not any(evidence.target):
+        return None
+    return operator, source_prior(evidence.confusion), normalize(evidence.target)

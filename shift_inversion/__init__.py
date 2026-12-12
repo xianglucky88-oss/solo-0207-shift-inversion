@@ -8,3 +8,4 @@ from .policy import Policy
 from .posterior import adjust
 from .prediction_batch import adjust_batch
 from .sensitivity import leave_one_out
+from .likelihood import fit_likelihood
